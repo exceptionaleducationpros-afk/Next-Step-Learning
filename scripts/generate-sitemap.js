@@ -22,13 +22,12 @@ function escapeXml(value) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
 for (const route of routes) {
-  if (route.path === "/") continue;
-  const destination = path.join(root, route.path.slice(1), "index.html");
-  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  const destination = route.path === "/" ? path.join(root, "index.html") : path.join(root, route.path.slice(1), "index.html");
+  if (route.path !== "/") fs.mkdirSync(path.dirname(destination), { recursive: true });
   let page = source;
   page = page.replace(/<title>[^<]*<\/title>/, "<title>" + escapeXml(route.title) + "</title>");
   page = page.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + escapeXml(route.description) + '">');
-  page = page.replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + baseUrl + route.path + '">');
+  page = page.replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + baseUrl + (route.path === "/" ? "/" : route.path) + '">');
   page = page.replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + escapeXml(route.title) + '">');
   page = page.replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + escapeXml(route.description) + '">');
   page = page.replace(/<meta property="og:image" content="[^"]*">/, '<meta property="og:image" content="' + baseUrl + '/og-next-step-learning.svg">');
