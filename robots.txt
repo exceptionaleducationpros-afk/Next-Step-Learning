@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /internal/
+
+# Replace the example domain with the production site URL before launch.
+Sitemap: https://YOUR-PRODUCTION-DOMAIN/sitemap.xml
