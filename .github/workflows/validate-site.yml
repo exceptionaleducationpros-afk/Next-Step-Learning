@@ -1,0 +1,39 @@
+name: Validate Next Step Learning
+
+on:
+  push:
+    branches: [main, add-website-seo]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check sitemap generator syntax
+        run: node --check scripts/generate-sitemap.js
+      - name: Check embedded website JavaScript syntax
+        run: |
+          node -e "const fs=require('fs');const html=fs.readFileSync('index.html','utf8');const scripts=[...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map(m=>m[1]).filter(s=>s.trim());if(!scripts.length)throw new Error('No inline scripts found');scripts.forEach((s,i)=>{new Function(s);console.log('Inline script '+(i+1)+' syntax OK')})"
+      - name: Generate routes and sitemap
+        run: node scripts/generate-sitemap.js
+      - name: Verify expected public routes
+        run: |
+          test -f index.html
+          test -f learn/index.html
+          test -f learn/solving-two-step-equations/index.html
+          test -f learn/finding-the-main-idea/index.html
+          test -f learn/building-a-clear-paragraph/index.html
+          test -f learn/understanding-food-chains/index.html
+          test -f learn/cause-and-effect/index.html
+          grep -q 'sitemap.xml' robots.txt
+          grep -q 'solving-two-step-equations' sitemap.xml
