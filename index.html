@@ -43,7 +43,7 @@ body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="da
 .hero{position:relative;isolation:isolate;gap:30px;padding-top:48px}
 .hero:before{content:"";position:absolute;z-index:-1;inset:12px -3vw 28px;border-radius:34px;background:linear-gradient(115deg,#fff0d9 0%,#f9e3ee 42%,#e8e2ff 72%,#dff2ed 100%);opacity:.92}
 .hero .eyebrow,.section .eyebrow{color:#59466e}
-.preview{background:linear-gradient(145deg,#f7c6d7,#e4d7fa 52%,#c9e8dd);border:2px solid #fff9;box-shadow:0 16px 35px #47345c16;animation:gentle-float 5s ease-in-out infinite}
+.preview{background:linear-gradient(145deg,#f7c6d7,#e4d7fa 52%,#c9e8dd);border:2px solid #fff9;box-shadow:0 16px 35px #47345c16;animation:gentle-float 5s ease-in-out infinite;overflow:visible}
 .lesson-paper{border:2px solid #fff;box-shadow:0 12px 0 #7656a81a,0 20px 35px #302c2520}
 .note{background:#f0bf65;color:#302c25;font-weight:800;box-shadow:2px 3px 0 #302c2514}
 .step:nth-child(odd){background:#e8f5ee}.step:nth-child(even){background:#f8e7ef}
@@ -91,11 +91,14 @@ body[data-theme="dark"] .note{background:#544e26;color:#fff4c6}
 .lesson .student-doodle{margin:0 auto 14px}
 body[data-theme="dark"] .student-doodle{color:var(--ink)}
 @media(max-width:800px){.hero .student-doodle{position:relative;right:auto;bottom:auto;margin:0 auto 4px;max-width:210px}.section .student-doodle{max-width:260px}}
+.note{z-index:3;top:12px;left:12px;max-width:calc(100% - 24px);white-space:normal;transform:rotate(-3deg);box-shadow:0 4px 0 #302c2510,0 8px 14px #302c2514}
+.lesson-paper{position:relative;z-index:1;margin-top:18px;transform:rotate(1deg)}
+@media(max-width:540px){.note{top:8px;left:8px}.lesson-paper{margin-top:22px}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#app">Skip to main content</a>
-<header class="wrap topbar"><a class="brand" href="/" data-route="/">next step<span>.</span></a><nav aria-label="Main navigation"><a href="/learn" data-route="/learn">Learning Library</a><a href="/teacher" data-route="/teacher">Teacher Dashboard</a><a href="#subjects" data-scroll="subjects">Explore subjects</a><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">☾ Dark mode</button><button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Reduce motion</button></nav></header>
+<header class="wrap topbar"><a class="brand" href="/" data-route="/">next step<span>.</span></a><nav aria-label="Main navigation"><a href="/learn" data-route="/learn">Learning Library</a><a href="/teacher">Teacher Dashboard</a><a href="#subjects" data-scroll="subjects">Explore subjects</a><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">☾ Dark mode</button><button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Reduce motion</button></nav></header>
 <main id="app" class="wrap" tabindex="-1"></main>
 <footer class="footer"><div class="wrap footer-inner"><span><strong>Next Step Learning</strong> · A learning studio for grades 7–12</span><span>Big ideas. Smaller steps.</span></div></footer>
 <script>
