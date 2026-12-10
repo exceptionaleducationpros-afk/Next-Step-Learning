@@ -49,6 +49,19 @@ th{background:#e9e0fb}
 /* Final polish: accessibility controls, stronger color rhythm, responsive navigation */
 .skip-link{position:absolute;top:8px;left:8px;z-index:1000;padding:10px 14px;background:var(--ink);color:var(--white);border-radius:9px;transform:translateY(-160%);font-weight:800}
 .skip-link:focus{transform:translateY(0)}
+[hidden]{display:none!important}
+.checkpoint{max-width:820px;padding:44px 0 70px}
+.checkpoint-card{padding:clamp(22px,4vw,42px);border-radius:28px;background:linear-gradient(135deg,#fff0d9,#f9e3ee 45%,#e8e2ff 75%,#dff2ed);border:1px solid #fff;box-shadow:0 16px 36px #302c2510}
+.checkpoint-card h1{font:500 clamp(2.2rem,5vw,3.7rem)/1.05 Georgia,serif;letter-spacing:-.04em;margin:16px 0}
+.checkpoint-card fieldset{border:0;padding:0;margin:22px 0}
+.checkpoint-card legend{font-weight:850;margin-bottom:10px}
+.checkpoint-option{display:flex;align-items:flex-start;gap:12px;margin:10px 0;padding:14px 16px;border:1px solid #cfc3df;border-radius:14px;background:#fffef9;cursor:pointer}
+.checkpoint-option:has(input:checked){border-color:#7050a5;box-shadow:0 0 0 2px #7050a522}
+.checkpoint-option input{margin-top:6px;accent-color:#7050a5;flex:0 0 auto}
+.checkpoint-hint{font-size:.9rem;color:#51465d}
+body[data-theme="dark"] .checkpoint-card{background:linear-gradient(135deg,#302b3a,#3a2d42 45%,#263c35);border-color:var(--line)}
+body[data-theme="dark"] .checkpoint-option{background:#222530;color:var(--ink);border-color:var(--line)}
+body[data-theme="dark"] .checkpoint-hint{color:var(--muted)}
 .topbar{align-items:center}
 .topbar nav{gap:12px}
 .topbar nav a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:6px}
@@ -70,7 +83,25 @@ button:disabled{cursor:not-allowed;opacity:.6}
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="wrap topbar"><a class="brand" href="/">next step<span>.</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/learn">Learning Library</a><a href="/teacher" aria-current="page">Teacher Dashboard</a><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">☾ Dark mode</button><button class="theme-toggle" id="motion-toggle" type="button" aria-pressed="false">Reduce motion</button></nav></header>
-<main class="wrap" id="main">
+<section class="wrap checkpoint" id="access-checkpoint" aria-labelledby="checkpoint-title">
+  <div class="checkpoint-card">
+    <span class="tag">Teacher workspace · Quick checkpoint</span>
+    <h1 id="checkpoint-title">Before you explore the dashboard</h1>
+    <p>This prototype uses fictional classroom activity. Check the statement that best describes how to use the sample data.</p>
+    <form id="checkpoint-form">
+      <fieldset>
+        <legend>Which statement is correct?</legend>
+        <label class="checkpoint-option"><input type="radio" name="checkpoint-answer" value="real" required> The names and activity shown are real student records.</label>
+        <label class="checkpoint-option"><input type="radio" name="checkpoint-answer" value="sample" required> The dashboard uses fictional sample data for demonstration only.</label>
+        <label class="checkpoint-option"><input type="radio" name="checkpoint-answer" value="diagnosis" required> The activity automatically identifies student needs or placement.</label>
+      </fieldset>
+      <p class="checkpoint-hint">This is a privacy-awareness checkpoint, not a secure login. Do not enter real or identifiable student information.</p>
+      <p id="checkpoint-feedback" class="live" aria-live="polite"></p>
+      <button class="btn" type="submit">Continue to sample dashboard</button>
+    </form>
+  </div>
+</section>
+<main class="wrap" id="main" tabindex="-1" hidden>
 <section class="hero reveal"><div><div class="eyebrow">Teacher workspace · Prototype</div><h1><span class="hero-line"><span>Your classroom,</span></span><span class="hero-line"><span>one step at a time.</span></span></h1><p class="muted">Browse sample assignments, notice activity patterns, plan small-group support, and print resources.</p></div><div class="guide-art" aria-hidden="true">
 <svg viewBox="0 0 330 245" role="presentation" focusable="false">
   <path d="M25 200 C52 184 67 191 91 204 S140 216 160 198 S216 181 244 198 S291 210 312 193" fill="none" stroke="#8c79b9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 7"/>
@@ -147,5 +178,21 @@ setReducedMotion(storedMotion==="yes"||(storedMotion===null&&window.matchMedia&&
 motionButton.addEventListener("click",()=>setReducedMotion(!document.body.classList.contains("reduce-motion")));
 document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.transitionDelay=Math.min(i*55,300)+"ms"});
 if("IntersectionObserver"in window&&!document.body.classList.contains("reduce-motion")){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el))}else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));
+
+const checkpoint=document.getElementById("access-checkpoint");
+const dashboard=document.getElementById("main");
+const checkpointForm=document.getElementById("checkpoint-form");
+const checkpointFeedback=document.getElementById("checkpoint-feedback");
+function unlockDashboard(){checkpoint.hidden=true;dashboard.hidden=false;dashboard.querySelector("h1")?.focus({preventScroll:true});}
+try{if(sessionStorage.getItem("nsl-teacher-checkpoint-passed")==="yes")unlockDashboard()}catch(e){}
+checkpointForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ const answer=new FormData(checkpointForm).get("checkpoint-answer");
+ if(answer!=="sample"){checkpointFeedback.textContent="Not quite. This is a fictional demonstration only; it is not real student data and does not diagnose or determine placement. Please try again.";return}
+ checkpointFeedback.textContent="Correct. The dashboard contains fictional sample data only.";
+ try{sessionStorage.setItem("nsl-teacher-checkpoint-passed","yes")}catch(e){}
+ unlockDashboard();
+});
+
 render();
 </script></body></html>
