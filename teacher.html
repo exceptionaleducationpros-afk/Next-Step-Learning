@@ -41,9 +41,31 @@ th{background:#e9e0fb}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.btn,.small-btn,.theme-toggle{border:1px solid ButtonText}.status,.tag{border:1px solid ButtonText}.hero:before{display:none}}
 
+
+/* Final polish: accessibility controls, stronger color rhythm, responsive navigation */
+.skip-link{position:absolute;top:8px;left:8px;z-index:1000;padding:10px 14px;background:var(--ink);color:var(--white);border-radius:9px;transform:translateY(-160%);font-weight:800}
+.skip-link:focus{transform:translateY(0)}
+.topbar{align-items:center}
+.topbar nav{gap:12px}
+.topbar nav a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:6px}
+.theme-toggle[aria-pressed="true"]{background:#e4d7fa;border-color:#7050a5;color:#302342}
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.reduce-motion .reveal{opacity:1!important;transform:none!important}
+.hero:before{box-shadow:inset 0 0 0 1px #fff9}
+.summary-card{position:relative;overflow:hidden}
+.summary-card:after{content:"";position:absolute;right:-15px;bottom:-23px;width:74px;height:74px;border:2px dashed currentColor;border-radius:50%;opacity:.12;pointer-events:none}
+.controls select,.toolbar input,.toolbar select,.field-label input,.field-label select,.field-label textarea,.notes,.group-plan,.dialog-form input,.dialog-form select,.dialog-form textarea{width:100%}
+.field-label{min-width:min(220px,100%);flex:1}
+button:disabled{cursor:not-allowed;opacity:.6}
+@media(max-width:760px){.topbar{flex-wrap:wrap;gap:12px}.topbar nav{width:100%;justify-content:flex-start}.topbar nav a{padding:5px 0}.theme-toggle{font-size:.85rem;padding:7px 10px}.wrap{width:min(100% - 28px,1180px)}.hero h1{font-size:clamp(2.5rem,10vw,4.4rem)}.summary-card{padding:14px}.summary-number{font-size:1.9rem}.group-grid,.resource-grid{grid-template-columns:1fr}.table-wrap{border-radius:10px}}
+@media(max-width:420px){.topbar nav{gap:9px}.topbar nav a{font-size:.84rem}.summary{gap:9px}.summary-card{padding:12px}.summary-card p{font-size:.84rem}.controls label{width:100%}.controls select{width:100%;min-width:0}}
+@media(prefers-contrast:more){:root{--line:#777;--muted:#404040;--purple:#503078}body[data-theme="dark"]{--line:#aaa;--muted:#e0e0e0;--purple:#e0caff}.sample-banner{border-width:2px}.tag,.status{border:1px solid currentColor}}
+@media(prefers-reduced-motion:reduce){.guide-art{animation:none!important}.hero-line>span{animation:none!important}}
+
 </style></head>
 <body>
-<header class="wrap topbar"><a class="brand" href="/">next step<span>.</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/learn">Learning Library</a><a href="/teacher" aria-current="page">Teacher Dashboard</a><button class="theme-toggle" id="theme-toggle" type="button">☾ Dark mode</button></nav></header>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="wrap topbar"><a class="brand" href="/">next step<span>.</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/learn">Learning Library</a><a href="/teacher" aria-current="page">Teacher Dashboard</a><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">☾ Dark mode</button><button class="theme-toggle" id="motion-toggle" type="button" aria-pressed="false">Reduce motion</button></nav></header>
 <main class="wrap" id="main">
 <section class="hero reveal"><div><div class="eyebrow">Teacher workspace · Prototype</div><h1><span class="hero-line"><span>Your classroom,</span></span><span class="hero-line"><span>one step at a time.</span></span></h1><p class="muted">Browse sample assignments, notice activity patterns, plan small-group support, and print resources.</p></div><div class="guide-art" aria-hidden="true">
 <svg viewBox="0 0 330 245" role="presentation" focusable="false">
