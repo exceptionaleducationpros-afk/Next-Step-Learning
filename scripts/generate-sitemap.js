@@ -3,10 +3,12 @@ const path = require("node:path");
 
 const root = process.cwd();
 const source = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const teacherSource = fs.readFileSync(path.join(root, "teacher.html"), "utf8");
 const baseUrl = (process.env.URL || process.env.DEPLOY_PRIME_URL || "https://YOUR-PRODUCTION-DOMAIN").replace(/\/$/, "");
 const routes = [
   { path: "/", title: "Next Step Learning | Grades 7–12 Learning Studio", description: "Explore grades 7–12 math, reading, writing, and science with clear explanations, worked examples, and supportive practice." },
-  { path: "/learn", title: "Learning Library | Next Step Learning", description: "Explore sample grades 7–12 lessons in math, reading, writing, science, social studies, and learning strategies." }
+  { path: "/learn", title: "Learning Library | Next Step Learning", description: "Explore sample grades 7–12 lessons in math, reading, writing, science, social studies, and learning strategies." },
+  { path: "/teacher", title: "Teacher Dashboard | Next Step Learning", description: "Explore sample lesson assignments, classroom activity, small-group planning, and printable resources for grades 7–12 educators.", source: "teacher" }
 ];
 const readyLessonPattern = /\{slug:"([^"]+)"[^}]*ready:true/g;
 for (const match of source.matchAll(readyLessonPattern)) {
@@ -22,14 +24,15 @@ function escapeXml(value) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
 for (const route of routes) {
-  const destination = route.path === "/" ? path.join(root, "index.html") : path.join(root, route.path.slice(1), "index.html");
-  if (route.path !== "/") fs.mkdirSync(path.dirname(destination), { recursive: true });
-  let page = source;
+  const destination = route.path === "/teacher" ? path.join(root, "teacher.html") : route.path === "/" ? path.join(root, "index.html") : path.join(root, route.path.slice(1), "index.html");
+  if (route.path !== "/" && route.path !== "/teacher") fs.mkdirSync(path.dirname(destination), { recursive: true });
+  let page = route.source === "teacher" ? teacherSource : source;
   page = page.replace(/<title>[^<]*<\/title>/, "<title>" + escapeXml(route.title) + "</title>");
   page = page.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + escapeXml(route.description) + '">');
   page = page.replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + baseUrl + (route.path === "/" ? "/" : route.path) + '">');
   page = page.replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + escapeXml(route.title) + '">');
   page = page.replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + escapeXml(route.description) + '">');
+  page = page.replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + baseUrl + (route.path === "/" ? "/" : route.path) + '">');
   page = page.replace(/<meta property="og:image" content="[^"]*">/, '<meta property="og:image" content="' + baseUrl + '/og-next-step-learning.svg">');
   page = page.replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + escapeXml(route.title) + '">');
   page = page.replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + escapeXml(route.description) + '">');
