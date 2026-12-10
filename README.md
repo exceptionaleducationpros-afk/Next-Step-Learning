@@ -6,6 +6,7 @@ A responsive learning studio prototype for grades 7–12. It includes a landing 
 
 - `/` — homepage
 - `/learn` — searchable and filterable Learning Library
+- `/teacher` — teacher dashboard prototype with fictional sample activity, local-only notes, assignment controls, group planning, and print resources
 - `/learn/solving-two-step-equations` — interactive math lesson
 - `/learn/finding-the-main-idea` — interactive reading / ELA lesson
 - `/learn/building-a-clear-paragraph` — interactive writing / ELA lesson
