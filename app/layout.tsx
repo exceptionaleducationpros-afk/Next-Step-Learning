@@ -1,0 +1,5 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import "./globals.css";
+export const metadata: Metadata = { title: {default:"Next Step Learning",template:"%s | Next Step Learning"}, description:"A colorful, supportive learning studio for grades 7–12 with secure tools for teachers.", metadataBase:new URL(process.env.NEXT_PUBLIC_SITE_URL||"https://nextsteps-learning.netlify.app") };
+export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body><a className="skip-link" href="#main">Skip to main content</a><header className="site-header"><Link href="/" className="brand"><span className="brand-mark" aria-hidden="true">↗</span>Next Step Learning</Link><nav aria-label="Main navigation"><Link href="/learn">Learning Library</Link><Link href="/teacher">Teacher Dashboard</Link><Link href="/account">Account</Link></nav></header>{children}<footer className="site-footer"><span>Next Step Learning</span><span>Curious minds. Small steps.</span><Link href="/privacy">Privacy & data use</Link></footer></body></html> }
