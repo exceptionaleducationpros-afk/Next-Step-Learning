@@ -15,9 +15,13 @@ In Netlify, configure those same variables for the deploy context. The publishab
 
 Run supabase/schema.sql in Supabase SQL Editor. It creates teacher profiles, classes, assignments, activity records, indexes, and row-level security policies. Review student-data use and retention with your school before entering real student information.
 
-## Authentication
+## Authentication and open teacher registration
 
-Enable email/password in Supabase Auth. Set the Site URL and allowed redirect URLs for localhost and the production domain. Choose whether email confirmation is required.
+- `/signup` is the dedicated open-registration page: any teacher can create an account without an invitation or school code.
+- `/login` supports sign-in and account creation.
+- Registration uses Supabase Auth email/password; passwords must be at least 10 characters in the UI.
+- Enable email/password in Supabase Auth. Set the Site URL and allowed redirect URLs for localhost and the production domain. Enable email confirmation for launch and test the confirmation flow.
+- The teacher dashboard remains protected and database row-level security must be tested to ensure each teacher can only access their own records.
 
 ## Development
 
