@@ -14,6 +14,11 @@ export default async function LoginPage({ searchParams }: Props) {
     "check-email": "If account creation succeeded, check your email for a confirmation link before signing in.",
     "signed-out": "You have signed out.",
     "signin-required": "Sign in to access the teacher workspace.",
+    "backend-config": "The login service is not configured correctly. Please try again later; the site administrator needs to check Netlify environment variables.",
+    "email-exists": "An account may already exist for this email. Try signing in or use the password recovery option if available.",
+    "rate-limit": "Too many signup attempts or confirmation emails were requested. Wait a while and try again.",
+    "signup-disabled": "New account registration is currently disabled in the authentication service.",
+    "invalid-email": "Enter a valid email address.",
   };
 
   return (
