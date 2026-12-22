@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = (process.env.DEPLOY_PRIME_URL || process.env.URL || process.env.NEXT_PUBLIC_SITE_URL || "https://nextsteps-learning.netlify.app").replace(/\/+$/, "");
   const main = [
     { url: base, changeFrequency: "weekly" as const, priority: 1 },
+    { url: `${base}/student`, changeFrequency: "weekly" as const, priority: 0.9 },
     { url: `${base}/learn`, changeFrequency: "weekly" as const, priority: 0.9 },
   ];
   return [
