@@ -5,6 +5,8 @@ Next Step Learning is a responsive learning studio for grades 7–12, styled lik
 ## Current features
 
 - Next.js App Router application with accessible site navigation.
+- Public student dashboard with a short diagnostic across selected subjects, practice-snapshot level, strengths, and targeted lesson recommendations.
+- Teacher Dashboard link is displayed only after Supabase authentication is detected; the teacher route also enforces authentication server-side.
 - Responsive Learning Library with search, subject filters, and grade-band filters.
 - Interactive sample lessons with response feedback and print support.
 - Teacher authentication with email/password and Google OAuth code paths.
