@@ -1,33 +1,75 @@
 # Next Step Learning
 
-A responsive learning studio prototype for grades 7–12. It includes a landing page, searchable Learning Library, five interactive sample lessons, light/dark mode, reduced-motion-aware animation, and print-friendly lesson pages.
+Next Step Learning is a responsive learning studio for grades 7–12, styled like a friendly classroom smartboard with sketched borders, warm paper surfaces, classroom doodles, and an optional dark theme.
 
-## Routes
+## Current features
 
-- `/` — homepage
-- `/learn` — searchable and filterable Learning Library
-- `/teacher` — teacher dashboard prototype with fictional sample activity, local-only notes, assignment controls, group planning, and print resources
-- `/learn/solving-two-step-equations` — interactive math lesson
-- `/learn/finding-the-main-idea` — interactive reading / ELA lesson
-- `/learn/building-a-clear-paragraph` — interactive writing / ELA lesson
-- `/learn/understanding-food-chains` — interactive science lesson
-- `/learn/cause-and-effect` — interactive social studies lesson
+- Next.js App Router application with accessible site navigation.
+- Responsive Learning Library with search, subject filters, and grade-band filters.
+- Interactive sample lessons with response feedback and print support.
+- Teacher authentication with email/password and Google OAuth code paths.
+- Supabase profiles, classes, assignments, and student-activity records protected with Row Level Security.
+- Teacher account settings, class and assignment management, and activity logs.
+- Sketchboard styling, local-storage theme preference, keyboard-focus indicators, reduced-motion support, and high-contrast/forced-colors CSS support.
+- Custom not-found, error, global-error, and loading experiences.
+- Page and lesson metadata, Open Graph/Twitter image metadata, robots rules, and a dynamic sitemap.
+- Optional Umami analytics, disabled until its environment variables are configured.
+- Accessible form submission feedback and loading indicators.
 
-The assignment-directions listing remains marked Coming soon. These sample lessons are not a complete grades 7–12 curriculum.
+This project is still a migration branch and requires end-to-end verification. Existing lesson content and older teacher tools may need additional migration. Sample lessons are not a complete grades 7–12 curriculum. Do not use real student records until the school privacy/security review and testing are complete.
 
-## Local preview
+## Run locally
 
-Run `python3 -m http.server 8000` from the repository root, then open `http://localhost:8000`. For production, Netlify uses the included build command to generate route HTML, SEO metadata, robots.txt, and sitemap.xml.
+Use Node.js 20 or the version supported by the deployment environment.
 
-## Deployment and SEO
+```bash
+npm install
+npm run dev
+```
 
-The Netlify build runs `node scripts/generate-sitemap.js`. It uses Netlify's `URL` environment variable (or `DEPLOY_PRIME_URL`) to generate canonical URLs, Open Graph URLs, and sitemap entries. Do not publish the fallback `https://YOUR-PRODUCTION-DOMAIN`; configure a production URL first if building outside Netlify.
+Open `http://localhost:3000`. Before opening a PR, verify the production build:
 
-The site includes unique metadata and educational structured data for the homepage, Learning Library, and ready lessons. Theme choice is saved in the current browser only. No account or student profile is required.
+```bash
+npm run build
+npm run lint
+```
 
-## Before launch
+## Environment variables
 
-- Confirm the Netlify site is connected to this repository and deploys the intended branch.
-- Check the production domain, sitemap, robots.txt, and all direct lesson URLs after deploy.
-- Test the theme toggle, search and filters, answer feedback, and print view in a browser.
-- Keep secrets and sensitive student information out of client-side code.
+Configure these in local `.env.local` and Netlify. Never commit credentials.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL for the intended Supabase project |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable/anon key; never use a service-role or secret key in this variable |
+| `NEXT_PUBLIC_SITE_URL` | Preferred canonical public site URL |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Optional Umami website ID |
+| `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | Optional Umami script URL, for example your Umami host's tracking script path |
+
+The app prefers Netlify's deploy-specific URL variables when creating callback/social metadata, so Deploy Previews can be tested independently of the production domain. Keep the values scoped to each Netlify deploy context as appropriate.
+
+## Supabase authentication setup
+
+1. Set the two Supabase public environment variables in Netlify for **Deploy Preview** and the relevant runtime context.
+2. In Supabase Authentication, enable email/password and Google as providers.
+3. Add each deployed app URL and its `/auth/callback` path to Supabase's allowed redirect URLs, including the intended Deploy Preview pattern.
+4. In Google Cloud, set the **Supabase Auth callback URL** (shown in Supabase's Google-provider settings) as an authorized redirect URI. This is the Supabase callback URL, not the app's `/auth/callback` path.
+5. Configure email confirmation templates to redirect to the app callback where appropriate.
+6. Run `supabase/schema.sql` only if the base tables/policies have not already been created.
+7. For an existing database, review and run `supabase/migrations/202612220001_add_profile_roles.sql` in the Supabase SQL Editor. It adds the role column without dropping existing tables and prevents a signed-in user from self-assigning an elevated role.
+8. Test signup, email confirmation, Google sign-in, sign-out, class creation, assignment updates, and tenant isolation using test accounts.
+
+Do not disable Row Level Security to solve configuration errors. If signup creates no Supabase Auth user, verify the Deploy Preview publishable key and inspect Netlify function/runtime logs before changing the database.
+
+## Umami analytics
+
+Umami is inactive unless both `NEXT_PUBLIC_UMAMI_WEBSITE_ID` and `NEXT_PUBLIC_UMAMI_SCRIPT_URL` are set. Configure the correct site ID and script URL in Netlify. Update the privacy disclosure and obtain any needed organizational consent before enabling tracking.
+
+## SEO and deployment checks
+
+- The Open Graph image is generated by `app/opengraph-image.tsx`.
+- `/robots.txt` blocks Deploy Preview crawling and excludes private application routes from ordinary crawling on production.
+- `/sitemap.xml` lists public pages and sample lesson routes.
+- Set `NEXT_PUBLIC_SITE_URL` to the canonical production URL.
+- Preview the Netlify Deploy Preview; verify 404/500 states, responsive layouts, color contrast, focus navigation, reduced motion, search, authentication callbacks, and database writes.
+- Keep the branch separate from production until the deploy preview and end-to-end tests pass.
