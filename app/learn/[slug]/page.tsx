@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import LessonClient from "./LessonClient";
 import { lessons } from "./lessons";
 
@@ -27,5 +28,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LessonPage({ params }: Props) {
   const { slug } = await params;
+  if (!lessons[slug]) notFound();
   return <LessonClient slug={slug} />;
 }
