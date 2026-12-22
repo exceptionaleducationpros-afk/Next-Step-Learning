@@ -215,3 +215,36 @@ td form { display: inline; }
 .pending-submit[aria-busy="true"] { cursor: progress; opacity: .88; }
 .spinner { display: inline-block; width: 1em; height: 1em; flex: 0 0 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+
+/* Student diagnostic dashboard */
+.student-hero { margin-bottom: 30px; }
+.student-hero .small { color: #e5eadf; max-width: 740px; }
+.diagnostic-start { max-width: 860px; margin: 26px auto 0; padding: clamp(22px, 4vw, 38px); background: var(--paper); }
+.diagnostic-note { margin-top: 18px; padding: 15px 17px; border: 2px dashed #a58b4c; border-radius: 10px 14px 9px 13px; background: var(--yellow); color: #292c29; }
+.diagnostic-question { max-width: 900px; margin: 26px auto 0; padding: clamp(22px, 4vw, 40px); background: var(--paper); }
+.diagnostic-question-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.diagnostic-counter { padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .9rem; }
+.diagnostic-progress { height: 12px; margin: 14px 0 26px; overflow: hidden; border: 1px solid var(--line); border-radius: 99px; background: var(--page); }
+.diagnostic-progress span { display: block; height: 100%; border-radius: inherit; background: var(--green); transition: width .25s ease; }
+.diagnostic-prompt { margin: 10px 0 22px; font-size: clamp(1.6rem, 3vw, 2.35rem); }
+.diagnostic-options { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; }
+.diagnostic-options legend { margin-bottom: 10px; font-weight: 700; }
+.diagnostic-option { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 2px solid var(--line); border-radius: 10px 14px 9px 13px; background: var(--paper); cursor: pointer; transition: background-color .18s ease, border-color .18s ease; }
+.diagnostic-option input { flex: 0 0 auto; width: auto; margin-top: 5px; }
+.diagnostic-option.is-selected { border-color: var(--purple); box-shadow: inset 0 0 0 1px var(--purple); background: var(--blue); }
+.diagnostic-option:focus-within { outline: 3px solid #bc4d7c; outline-offset: 3px; }
+.diagnostic-results { display: grid; gap: 22px; margin-top: 28px; }
+.student-result-hero { margin-bottom: 0; }
+.student-result-hero h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.diagnostic-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.diagnostic-score strong { font: 3.4rem/1 "Patrick Hand", cursive; color: #ffe8a8; }
+.diagnostic-score span { font-weight: 700; }
+.diagnostic-skill-list { padding-left: 1.3rem; }
+.diagnostic-skill-list li { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.diagnostic-skill-list li:last-child { border-bottom: 0; }
+.diagnostic-skill-list p { margin: 6px 0; }
+.diagnostic-recommendation { display: flex; flex-direction: column; align-items: flex-start; }
+.diagnostic-recommendation .button { margin-top: auto; }
+@media (max-width: 760px) { .diagnostic-question-top { align-items: flex-start; flex-direction: column; } .diagnostic-question .actions { flex-direction: column; align-items: stretch; } .diagnostic-question .actions .button, .diagnostic-question .actions button { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .diagnostic-progress span, .diagnostic-option { transition: none; } }
