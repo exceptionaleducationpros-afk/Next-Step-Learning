@@ -211,3 +211,7 @@ td form { display: inline; }
 }
 @media (prefers-contrast: more) { a, button { outline-color: currentColor; } .card, .stat, input, select, textarea { border-color: currentColor; } }
 @media (forced-colors: active) { .hero, .card, .stat, .auth-card, .system-page { border: 1px solid CanvasText; background: Canvas; color: CanvasText; box-shadow: none; } }
+
+.pending-submit[aria-busy="true"] { cursor: progress; opacity: .88; }
+.spinner { display: inline-block; width: 1em; height: 1em; flex: 0 0 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
