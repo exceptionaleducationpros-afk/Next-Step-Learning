@@ -145,8 +145,8 @@ export default function StudentDashboardPage() {
             </div>
             <span className="diagnostic-counter">{Object.keys(answers).length} answered</span>
           </div>
-          <div className="diagnostic-progress" role="progressbar" aria-label="Diagnostic progress" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={questionIndex}>
-            <span style={{ width: `${(questionIndex / questions.length) * 100}%` }} />
+          <div className="diagnostic-progress" role="progressbar" aria-label="Diagnostic progress" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={questionIndex + 1}>
+            <span style={{ width: `${((questionIndex + 1) / questions.length) * 100}%` }} />
           </div>
           <h3 className="diagnostic-prompt">{currentQuestion.prompt}</h3>
           <fieldset className="diagnostic-options">
