@@ -56,7 +56,8 @@ export async function signUp(formData: FormData) {
   if (!email || !full_name) fail("missing");
   if (password.length < 10) fail("password-length");
   const supabase = await getSupabaseClient();
-  const { error } = await supabase.auth.signUp({ email, password, options: { data: { full_name } } });
+  const emailRedirectTo = `${getSiteUrl()}/auth/callback?next=${encodeURIComponent("/teacher")}`;
+  const { error } = await supabase.auth.signUp({ email, password, options: { data: { full_name }, emailRedirectTo } });
   if (error) {
     console.error("Supabase signup failed", { code: error.code, status: error.status });
     switch (error.code) {
