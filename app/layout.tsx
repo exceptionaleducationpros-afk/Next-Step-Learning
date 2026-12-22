@@ -4,7 +4,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { UmamiAnalytics } from "@/components/umami-analytics";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nextsteps-learning.netlify.app";
+const siteUrl = process.env.DEPLOY_PRIME_URL || process.env.URL || process.env.NEXT_PUBLIC_SITE_URL || "https://nextsteps-learning.netlify.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
