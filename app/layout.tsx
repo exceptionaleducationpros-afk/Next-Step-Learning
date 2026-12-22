@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { SiteNavigation } from "@/components/site-navigation";
 import { UmamiAnalytics } from "@/components/umami-analytics";
 import "./globals.css";
 
@@ -50,12 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span className="brand-mark" aria-hidden="true">↗</span>
             <span>Next Step Learning</span>
           </Link>
-          <nav aria-label="Main navigation">
-            <Link href="/learn">Learning Library</Link>
-            <Link href="/teacher">Teacher Dashboard</Link>
-            <Link href="/signup">Create Account</Link>
-            <Link href="/login">Sign In</Link>
-          </nav>
+          <SiteNavigation />
           <div className="header-actions">
             <ThemeToggle />
           </div>
