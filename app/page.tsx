@@ -1,2 +1,39 @@
 import Link from "next/link";
-export default function HomePage(){return <main id="main" className="container"><section className="hero"><div className="doodle" aria-hidden="true">✦ ◡ ✎ ✦</div><p className="eyebrow">A learning studio for grades 7–12</p><h1>Learning can start with one small step.</h1><p>Explore math, reading, writing, and science with clear explanations, worked examples, and supportive practice. Teachers have a separate workspace for planning and tracking classroom learning.</p><div className="actions"><Link className="button" href="/learn">Explore the Learning Library</Link><Link className="button secondary" href="/teacher">Teacher workspace</Link><Link className="button secondary" href="/signup">Create a teacher account</Link></div></section><section className="grid" aria-label="Ways to use Next Step Learning"><article className="card"><p className="eyebrow">For learners</p><h2>Find a starting point</h2><p>Browse focused lesson guides and practice activities without labels or assumptions about what you can do.</p><Link href="/learn">Browse lessons →</Link></article><article className="card"><p className="eyebrow">For educators</p><h2>Plan with purpose</h2><p>Create your own account to manage classes, lesson assignments, and appropriately minimized activity records.</p><Link href="/signup">Create a teacher account →</Link><p><Link href="/login">Already registered? Sign in</Link></p></article><article className="card"><p className="eyebrow">Privacy first</p><h2>Your classroom is yours</h2><p>Teacher records are stored with database access policies. Never enter unnecessary sensitive student details.</p><Link href="/privacy">Read about data use →</Link></article></section></main>}
+
+export default function HomePage() {
+  return (
+    <main id="main" className="container">
+      <section className="hero">
+        <div className="doodle" aria-hidden="true">✦ ◡ ✎ ✦</div>
+        <p className="eyebrow">A learning studio for grades 7–12</p>
+        <h1>Find your next learning step.</h1>
+        <p>Check what feels solid, discover a skill to strengthen, and get a simple plan for what to practice next. No labels. No pressure. Just a place to begin.</p>
+        <div className="actions">
+          <Link className="button" href="/student">Open the Student Dashboard</Link>
+          <Link className="button secondary" href="/learn">Explore the Learning Library</Link>
+          <Link className="button secondary" href="/login">Teacher sign in</Link>
+        </div>
+      </section>
+      <section className="grid" aria-label="Ways to use Next Step Learning">
+        <article className="card">
+          <p className="eyebrow">For learners</p>
+          <h2>Start with a skills check</h2>
+          <p>Try a short diagnostic, see which sample skills feel strong, and get targeted lesson recommendations.</p>
+          <Link href="/student">Check my starting point →</Link>
+        </article>
+        <article className="card">
+          <p className="eyebrow">For educators</p>
+          <h2>Plan with purpose</h2>
+          <p>Teachers can sign in to manage their own classes, lesson assignments, and learning activity.</p>
+          <Link href="/login">Teacher sign in →</Link>
+        </article>
+        <article className="card">
+          <p className="eyebrow">A supportive space</p>
+          <h2>Learn without labels</h2>
+          <p>Your diagnostic is a practice snapshot, not a grade or a judgment. Take it at your pace and try again whenever you want.</p>
+          <Link href="/privacy">Read about data use →</Link>
+        </article>
+      </section>
+    </main>
+  );
+}
