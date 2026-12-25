@@ -3,11 +3,21 @@ import { createClient } from "@/utils/supabase/server";
 
 export async function SiteNavigation() {
   let signedIn = false;
+  let isAdmin = false;
 
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     signedIn = Boolean(user);
+
+    if (user) {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
+      isAdmin = profile?.role === "admin";
+    }
   } catch {
     // Keep public/student pages usable when the optional Supabase config is absent.
   }
@@ -20,6 +30,7 @@ export async function SiteNavigation() {
         <>
           <Link href="/teacher">Teacher Dashboard</Link>
           <Link href="/account">Account</Link>
+          {isAdmin && <Link href="/admin">Admin Dashboard</Link>}
         </>
       ) : (
         <>
