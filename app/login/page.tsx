@@ -23,6 +23,7 @@ export default async function LoginPage({ searchParams }: Props) {
     "invalid-email": "Enter a valid email address.",
     "google-oauth": "Google sign-in could not start. Check that Google is enabled in Supabase Auth and the redirect URLs are configured.",
     "oauth-callback": "Google sign-in could not be completed. Please try again.",
+    "admin-required": "This account does not have administrator access.",
   };
   const toastMessage = q.error ? (messages[q.error] || "Something went wrong. Please try again.") : q.message ? (messages[q.message] || "Request complete.") : null;
   const toastKind = q.error ? "error" : "success";
