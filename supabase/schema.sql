@@ -26,11 +26,45 @@ drop policy if exists "Teachers manage own assignments" on public.assignments;
 create policy "Teachers manage own assignments" on public.assignments for all to authenticated using(teacher_id=(select auth.uid()) and exists(select 1 from public.classes c where c.id=class_id and c.teacher_id=(select auth.uid()))) with check(teacher_id=(select auth.uid()) and exists(select 1 from public.classes c where c.id=class_id and c.teacher_id=(select auth.uid())));
 drop policy if exists "Teachers manage own activity" on public.student_activity;
 create policy "Teachers manage own activity" on public.student_activity for all to authenticated using(teacher_id=(select auth.uid()) and exists(select 1 from public.classes c where c.id=class_id and c.teacher_id=(select auth.uid()))) with check(teacher_id=(select auth.uid()) and exists(select 1 from public.classes c where c.id=class_id and c.teacher_id=(select auth.uid())) and (assignment_id is null or exists(select 1 from public.assignments a where a.id=assignment_id and a.class_id=class_id and a.teacher_id=(select auth.uid()))));
-create or replace function public.handle_new_user() returns trigger language plpgsql security definer set search_path='' as $$
-begin insert into public.profiles(id,full_name) values(new.id,coalesce(new.raw_user_meta_data ->> 'full_name','')) on conflict(id) do nothing; return new; end;
-$$;
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path=''
+as $
+begin
+  insert into public.profiles (id, full_name)
+  values (
+    new.id,
+    coalesce(
+      nullif(new.raw_user_meta_data ->> 'full_name', ''),
+      nullif(new.raw_user_meta_data ->> 'name', ''),
+      nullif(new.email, ''),
+      ''
+    )
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$;
+
 drop trigger if exists on_auth_user_created on auth.users;
-create trigger on_auth_user_created after insert on auth.users for each row execute procedure public.handle_new_user();
+create trigger on_auth_user_created
+after insert on auth.users
+for each row execute procedure public.handle_new_user();
+
+-- Ensure users created before the trigger have profile rows too.
+insert into public.profiles (id, full_name)
+select
+  u.id,
+  coalesce(
+    nullif(u.raw_user_meta_data ->> 'full_name', ''),
+    nullif(u.raw_user_meta_data ->> 'name', ''),
+    nullif(u.email, ''),
+    ''
+  )
+from auth.users as u
+on conflict (id) do nothing;
 
 
 -- Add account roles without dropping or recreating existing tables or policies.
