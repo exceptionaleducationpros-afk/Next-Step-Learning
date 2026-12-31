@@ -1,0 +1,17 @@
+import Script from "next/script";
+
+export function UmamiAnalytics() {
+  const websiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
+  const scriptUrl = process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL;
+
+  // Analytics stays disabled until both values are intentionally configured.
+  if (!websiteId || !scriptUrl) return null;
+
+  return (
+    <Script
+      src={scriptUrl}
+      data-website-id={websiteId}
+      strategy="afterInteractive"
+    />
+  );
+}
