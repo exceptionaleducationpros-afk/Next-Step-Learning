@@ -5,6 +5,12 @@ export default function HomePage() {
     <main id="main" className="container">
       <section className="hero">
         <div className="doodle" aria-hidden="true">✦ ◡ ✎ ✦</div>
+        <div className="kidcore-sticker-row" aria-label="Explore, create, and grow">
+          <span className="kidcore-sticker">THINK BIG ✦</span>
+          <span className="kidcore-sticker">MAKE STUFF</span>
+          <span className="kidcore-sticker">GROW MODE</span>
+          <span className="kidcore-sticker">TRY AGAIN!</span>
+        </div>
         <p className="eyebrow">A learning studio for grades 7–12</p>
         <h1>Find your next learning step.</h1>
         <p>Check what feels solid, discover a skill to strengthen, and get a simple plan for what to practice next. No labels. No pressure. Just a place to begin.</p>
