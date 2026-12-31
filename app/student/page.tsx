@@ -111,6 +111,11 @@ export default function StudentDashboardPage() {
     <main id="main" className="container">
       <section className="hero student-hero">
         <div className="doodle" aria-hidden="true">✎ ✦ ? ✦</div>
+        <div className="kidcore-sticker-row" aria-label="Your learning tools">
+          <span className="kidcore-sticker">CHECK IT</span>
+          <span className="kidcore-sticker">FIND YOUR FLOW</span>
+          <span className="kidcore-sticker">LEVEL UP</span>
+        </div>
         <p className="eyebrow">Student dashboard · Your next step starts here</p>
         <h1>Find your learning starting point.</h1>
         <p>Take a quick subject check-in. See which skills are feeling solid, which ones to practice, and what lesson to try next.</p>
