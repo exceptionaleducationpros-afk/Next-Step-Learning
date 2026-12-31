@@ -248,3 +248,228 @@ td form { display: inline; }
 .diagnostic-recommendation .button { margin-top: auto; }
 @media (max-width: 760px) { .diagnostic-question-top { align-items: flex-start; flex-direction: column; } .diagnostic-question .actions { flex-direction: column; align-items: stretch; } .diagnostic-question .actions .button, .diagnostic-question .actions button { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .diagnostic-progress span, .diagnostic-option { transition: none; } }
+
+
+
+/* KIDCORE DESIGN PASS — colorful sticker-book energy with age-respectful copy */
+:root {
+  --ink: #211532;
+  --muted: #55486a;
+  --paper: #fffefb;
+  --page: #fff4fb;
+  --line: #211532;
+  --purple: #683cff;
+  --green: #176ee8;
+  --chalk: #fffefb;
+  --pink: #ff83c8;
+  --yellow: #ffe75e;
+  --mint: #b8ff72;
+  --blue: #79e7ff;
+  --shadow: #211532;
+  --kidcore-hot: #ff42a1;
+  --kidcore-lime: #b8ff72;
+  --kidcore-cyan: #79e7ff;
+  --kidcore-purple: #b5a0ff;
+}
+html.dark {
+  --ink: #fff8ff;
+  --muted: #dfd2ef;
+  --paper: #28213b;
+  --page: #171326;
+  --line: #f5eaff;
+  --purple: #c7b4ff;
+  --green: #4030a5;
+  --chalk: #fff8ff;
+  --pink: #512b50;
+  --yellow: #514629;
+  --mint: #263f35;
+  --blue: #203d55;
+  --shadow: #080510;
+  --kidcore-hot: #ff83c8;
+  --kidcore-lime: #caff83;
+  --kidcore-cyan: #8beeff;
+  --kidcore-purple: #c7b4ff;
+}
+body {
+  background-color: var(--page);
+  background-image:
+    radial-gradient(circle at 4% 12%, #ff42a11a 0 4.5rem, transparent 4.6rem),
+    radial-gradient(circle at 95% 34%, #79e7ff28 0 5rem, transparent 5.1rem),
+    radial-gradient(circle at 15% 83%, #b8ff7226 0 4rem, transparent 4.1rem),
+    radial-gradient(#683cff14 1.1px, transparent 1.2px);
+  background-size: auto, auto, auto, 17px 17px;
+}
+.site-header {
+  margin-top: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 18px 24px 18px 22px;
+  background: var(--paper);
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+.brand { font-family: "Fredoka", "Patrick Hand", sans-serif; font-size: 1.13rem; letter-spacing: -.02em; }
+.brand-mark {
+  background: var(--kidcore-hot);
+  color: #211532;
+  border-radius: 12px 8px 14px 9px;
+  box-shadow: 3px 3px 0 var(--shadow);
+  transform: rotate(-6deg);
+}
+.site-header nav { gap: 9px; }
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--shadow);
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+.site-header nav a:nth-child(3n + 1) { background: var(--kidcore-hot); }
+.site-header nav a:nth-child(3n + 2) { background: var(--kidcore-cyan); }
+.site-header nav a:nth-child(3n) { background: var(--kidcore-lime); }
+.site-header nav a:hover { color: var(--ink); transform: translate(-1px,-2px) rotate(-1deg); box-shadow: 3px 4px 0 var(--shadow); }
+.theme-toggle { border-color: var(--ink); box-shadow: 3px 3px 0 var(--shadow); }
+h1, h2, h3, .hero h1 {
+  font-family: "Fredoka", "Patrick Hand", "Fraunces", Georgia, sans-serif;
+  letter-spacing: -.025em;
+}
+h1 { font-weight: 600; }
+h2, h3 { font-weight: 500; }
+.hero {
+  isolation: isolate;
+  border: 3px solid var(--ink);
+  border-radius: 30px 20px 28px 22px;
+  color: #fffaff;
+  background:
+    radial-gradient(circle at 88% 18%, #ff83c8 0 2.3rem, transparent 2.4rem),
+    radial-gradient(circle at 93% 30%, #ffe75e 0 1rem, transparent 1.1rem),
+    radial-gradient(circle at 81% 81%, #b8ff72 0 1.2rem, transparent 1.3rem),
+    linear-gradient(125deg, #6534f4 0%, #3b60ec 55%, #1f87dd 100%);
+  box-shadow: 8px 9px 0 var(--shadow);
+}
+.hero::after {
+  inset: 13px;
+  border: 2px dashed #fffaffb3;
+  border-radius: 21px 14px 19px 17px;
+}
+.hero h1, .hero h2, .hero h3 { color: #fffaff; }
+.hero .eyebrow { color: #ffe75e; }
+.hero p { text-wrap: pretty; }
+.hero .button {
+  background: var(--kidcore-lime);
+  color: #211532;
+  border-color: #211532;
+  box-shadow: 4px 4px 0 #211532;
+}
+.hero .button.secondary {
+  background: #fffaff;
+  color: #211532;
+  border-color: #211532;
+  box-shadow: 4px 4px 0 #211532;
+}
+.doodle { color: #ffe75e; text-shadow: 2px 2px 0 #211532; transform: rotate(-2deg); }
+.actions { gap: 14px; }
+.button, button {
+  border: 2px solid #211532;
+  border-radius: 12px 16px 11px 15px;
+  background: var(--kidcore-hot);
+  color: #211532;
+  box-shadow: 4px 4px 0 #211532;
+  font-family: "Fredoka", "DM Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: .005em;
+}
+.button.secondary { background: var(--kidcore-cyan); color: #211532; border-color: #211532; }
+.button:hover, button:hover {
+  filter: saturate(1.08);
+  transform: translate(-2px,-2px) rotate(-.6deg);
+  box-shadow: 6px 6px 0 #211532;
+}
+.button:active, button:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 #211532; }
+.card, .stat, .auth-card, .system-page {
+  border: 2px solid var(--ink);
+  border-radius: 22px 17px 24px 18px;
+  box-shadow: 5px 6px 0 var(--shadow);
+}
+.card { position: relative; }
+.card:nth-child(3n + 1) { background: #ffe75e; color: #211532; }
+.card:nth-child(3n + 2) { background: #b8ff72; color: #211532; }
+.card:nth-child(3n) { background: #ffb4e0; color: #211532; }
+.card:nth-child(4n) { background: #79e7ff; color: #211532; }
+.card .eyebrow { color: #4b27bb; }
+.card a:not(.button) { color: #4020ac; font-weight: 700; }
+.card .button { margin-top: 8px; }
+.card h2, .card h3 { text-wrap: pretty; }
+.stat { border-width: 2px; border-color: var(--ink); }
+.stat:nth-child(1) { background: #ff83c8; color: #211532; }
+.stat:nth-child(2) { background: #79e7ff; color: #211532; }
+.stat:nth-child(3) { background: #b8ff72; color: #211532; }
+.stat:nth-child(4) { background: #ffe75e; color: #211532; }
+.eyebrow { font-family: "Fredoka", "DM Sans", sans-serif; letter-spacing: .09em; }
+input, select, textarea {
+  border-color: var(--ink);
+  border-radius: 11px 14px 10px 13px;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 4px solid #ff42a1;
+  outline-offset: 3px;
+}
+.notice, .diagnostic-note {
+  border: 2px dashed #211532;
+  border-radius: 16px 12px 15px 11px;
+  background: #ffe75e;
+  color: #211532;
+}
+.success { background: #b8ff72; color: #17380e; border-color: #211532; }
+.error { background: #ffb4c5; color: #651228; border-color: #211532; }
+.table-scroll { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--shadow); }
+th { background: var(--kidcore-purple); color: #211532; }
+.site-footer {
+  border-top: 3px dashed var(--kidcore-hot);
+  background: var(--paper);
+}
+.auth-card { border-radius: 25px 17px 23px 19px; }
+.kidcore-sticker-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 6px;
+}
+.kidcore-sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 35px;
+  padding: 5px 13px;
+  border: 2px solid #211532;
+  border-radius: 9px 13px 8px 12px;
+  color: #211532;
+  font: 600 .91rem "Fredoka", "DM Sans", sans-serif;
+  box-shadow: 3px 3px 0 #211532;
+  transform: rotate(-2deg);
+}
+.kidcore-sticker:nth-child(2n) { transform: rotate(2deg); }
+.kidcore-sticker:nth-child(4n + 1) { background: #ff83c8; }
+.kidcore-sticker:nth-child(4n + 2) { background: #ffe75e; }
+.kidcore-sticker:nth-child(4n + 3) { background: #b8ff72; }
+.kidcore-sticker:nth-child(4n) { background: #79e7ff; }
+.sticker-sparkle { display: inline-block; margin: 0 .25rem; color: var(--kidcore-hot); font-size: 1.3em; }
+@media (max-width: 760px) {
+  .site-header { padding: 16px; gap: 15px; border-radius: 16px; }
+  .site-header nav a { padding: 6px 10px; font-size: .92rem; }
+  .hero { border-radius: 23px 16px 22px 17px; box-shadow: 5px 6px 0 var(--shadow); }
+  .kidcore-sticker { font-size: .84rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header nav a, .hero, .button, button, .kidcore-sticker { transition: none !important; animation: none !important; }
+  .site-header nav a:hover, .button:hover, button:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .site-header, .site-header nav a, .hero, .card, .stat, .auth-card, .system-page, .kidcore-sticker {
+    border: 2px solid CanvasText;
+    box-shadow: none;
+  }
+}
